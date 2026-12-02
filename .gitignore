@@ -1,0 +1,6 @@
+photos/
+*.JPG
+*.jpg
+*.jpeg
+*.HEIC
+__pycache__/
