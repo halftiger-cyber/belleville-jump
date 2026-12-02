@@ -1,5 +1,5 @@
 // Offline cache. Bump CACHE when you want phones to drop old files.
-const CACHE = 'belleville-v4';
+const CACHE = 'belleville-v5';
 const PHASER = 'https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js';
 const SHELL = [
   './',

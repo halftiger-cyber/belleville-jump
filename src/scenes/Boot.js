@@ -35,16 +35,14 @@ export class Boot extends Phaser.Scene {
 
     // Tileset: 0 pavement, 1 brick, 2 stone, 3 earth, 4 star block, 5 used block
     canvasTex(this, 'tiles', T * 6, T, (c) => {
-      // 0 Paris cobblestone pavement with a kerb
-      c.fillStyle = '#8c8478'; c.fillRect(0, 0, T, T);
-      c.fillStyle = '#d6cfc3'; c.fillRect(0, 0, T, 5);
-      c.fillStyle = '#b0a899'; c.fillRect(0, 5, T, 2);
-      c.fillStyle = '#a39b8e';
-      for (let row = 0; row < 3; row++) {
-        const y = 8 + row * 8;
-        const off = row % 2 ? 4 : 0;
-        for (let x = -4 + off; x < T; x += 8) c.fillRect(x + 1, y, 6, 6);
-      }
+      // 0 London pavement: grey paving slabs behind a granite kerb
+      c.fillStyle = '#b9b5ad'; c.fillRect(0, 0, T, T);
+      c.fillStyle = '#9d9991'; c.fillRect(0, 0, T, 6);
+      c.fillStyle = '#c9c5bd'; c.fillRect(0, 0, T, 2);
+      c.fillStyle = '#7f7b74'; c.fillRect(0, 6, T, 1);
+      c.fillStyle = '#a6a29a';
+      c.fillRect(0, 18, T, 1); c.fillRect(15, 7, 1, 11); c.fillRect(7, 19, 1, 13); c.fillRect(23, 19, 1, 13);
+      c.fillStyle = '#c4c0b8'; c.fillRect(3, 10, 3, 1); c.fillRect(19, 24, 2, 1); c.fillRect(27, 12, 2, 1);
       // 1 brick
       c.fillStyle = '#c4503a'; c.fillRect(T, 0, T, T);
       c.fillStyle = '#7e2a1c';
@@ -106,12 +104,17 @@ export class Boot extends Phaser.Scene {
       ellipse(c, 6, 6, 6, 6, '#ffd23f');
     });
     canvasTex(this, 'flag', 36, 26, (c) => {
-      // a blue-white-red pennant
+      // a Union Jack pennant
       c.save();
       c.beginPath(); c.moveTo(36, 0); c.lineTo(0, 13); c.lineTo(36, 26); c.closePath(); c.clip();
-      c.fillStyle = '#ed2939'; c.fillRect(0, 0, 12, 26);
-      c.fillStyle = '#ffffff'; c.fillRect(12, 0, 12, 26);
-      c.fillStyle = '#1f3fa0'; c.fillRect(24, 0, 12, 26);
+      c.fillStyle = '#1f3f8f'; c.fillRect(0, 0, 36, 26);
+      c.lineCap = 'butt';
+      c.strokeStyle = '#ffffff'; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(36, 26); c.moveTo(0, 26); c.lineTo(36, 0); c.stroke();
+      c.strokeStyle = '#d0202e'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(36, 26); c.moveTo(0, 26); c.lineTo(36, 0); c.stroke();
+      c.fillStyle = '#ffffff'; c.fillRect(0, 9, 36, 8); c.fillRect(15, 0, 8, 26);
+      c.fillStyle = '#d0202e'; c.fillRect(0, 11, 36, 4); c.fillRect(17, 0, 4, 26);
       c.restore();
     });
 

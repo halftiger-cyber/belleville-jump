@@ -85,7 +85,7 @@ export class Game extends Phaser.Scene {
     return !!(tile && tile.collides);
   }
 
-  // Paris street lamps and plane trees along the pavement, where there's open space.
+  // London lamp posts and plane trees along the pavement, where there's open space.
   addDecor(rows) {
     const groundRow = 15;
     const open = (col, fromRow) => {

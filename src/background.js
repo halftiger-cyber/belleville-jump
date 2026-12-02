@@ -1,6 +1,6 @@
 import { STREET_H, SKYLINE_H } from './art/belleville.js';
 
-// Layered Belleville backdrop with parallax. `groundY` is where the street meets the ground.
+// Layered Belleville Road (Battersea) backdrop with parallax. `groundY` is where the street meets the ground.
 export function addBackdrop(scene, groundY = 480) {
   const { width: w } = scene.scale;
   scene.add.image(0, 0, 'sky').setOrigin(0).setScrollFactor(0);
